@@ -1,0 +1,14 @@
+# editor
+.vscode/
+*.swp
+
+# build files
+*.vcd
+*.out
+*.vvp
+uart_sim
+wave_sim
+
+# OS
+.DS_Store
+Thumbs.db

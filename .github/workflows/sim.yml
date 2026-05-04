@@ -1,0 +1,37 @@
+name: UART Simulation CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v4
+
+    - name: Install tools
+      run: |
+        sudo apt update
+        sudo apt install -y iverilog
+
+    - name: Compile
+      run: |
+        iverilog -g2012 -o uart_sim rtl/*.v tb/tb_uart.v
+
+    - name: Run simulation
+      run: |
+        vvp uart_sim | tee sim.log
+
+    - name: Check PASS condition
+      run: |
+        grep "FAIL=0" sim.log
+
+    - name: Upload artifacts (optional but strong)
+      uses: actions/upload-artifact@v4
+      with:
+        name: simulation-results
+        path: |
+          sim.log
