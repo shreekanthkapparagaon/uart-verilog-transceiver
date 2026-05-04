@@ -1,6 +1,7 @@
 # UART Serial Transceiver (Verilog)
 
-![CI](https://github.com/<username>/<repo>/actions/workflows/sim.yml/badge.svg)
+![CI](https://github.com/shreekanthkapparagaon/uart-verilog-transceiver/actions/workflows/sim.yml/badge.svg)
+
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![HDL](https://img.shields.io/badge/HDL-Verilog-blue)
 ![Simulator](https://img.shields.io/badge/Simulator-Icarus%20Verilog-green)
